@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form</title> 
+     
+    <style> 
+         body {
+             font-family: Arial, Helvetica, sans-serif; 
+             background: lightseagreen; 
+             height: 100vh; 
+             display: flex; 
+             align-items: center; 
+             justify-content: center;
+         } 
+         .container { 
+            background: white; 
+            padding: 35px; 
+            border-radius: 15px; 
+            width: 300px; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+            text-align: center;
+         } 
+         input { 
+            width: 100%; 
+            padding: 10px; 
+            margin: 8px 0; 
+            border-radius: 5px; 
+            border: 1px solid gray;
+         } 
+         .password-box { 
+            display: flex;
+         }
+ 
+         .toggle-btn { 
+            width: 60px; 
+            margin-left: 6px; 
+            background: darkslategray; 
+            color: white; 
+            border: none; 
+            border-radius: 5px;
+         } 
+          
+         button { 
+            width: 100%; 
+            background: lightseagreen; 
+            color: white;  
+            padding: 10px;
+            border: none; 
+            border-radius: 10px; 
+            margin-top: 10px; 
+            cursor: pointer;
+         } 
+         #error { 
+            color: red; 
+            font-size: 14px;
+         } 
+          
+         /* popup */ 
+          
+         .popup {
+             display: none; 
+             position: fixed; 
+             top: 0%; 
+             left: 0%; 
+             width: 100%; 
+             height: 100%; 
+             background: rgba(0,0,0, 0.5);
+         } 
+          
+         .popup-content { 
+            background: white; 
+            width: 300px; 
+            padding: 20px; 
+            border-radius: 10px; 
+            text-align:center; 
+            margin: 150px auto;
+         }
+          
+    </style>
+</head>
+<body>
+     
+
+     <div class="container"> 
+        <h2>Login Form</h2> 
+        <input type="text" id="name" placeholder="Enter your name"> 
+        <input type="email" id="email" placeholder="Enter your email"> 
+         
+        <div class="password-box"> 
+            <input type="password" id="password" placeholder="Enter your password"> 
+            <button class="toggle-btn" onclick="togglePassword()">Show</button>
+        </div> 
+         
+        <button onclick="login()">Login</button> 
+        <p id="error"></p>
+     </div> 
+      
+     <!-- popup  --> 
+       
+     <div class="popup" id="popup"> 
+        <div class="popup-content"> 
+            <h3>Login Successful</h3> 
+            <p id="popupMessage"></p> 
+            <button onclick="closePopup()">OK</button>
+        </div>
+     </div> 
+      
+     <script> 
+         function togglePassword() { 
+            var passField=document.getElementById("password"); 
+            if (passField.type==="password") { 
+                passField.type="text";
+            } 
+             
+            else { 
+                passField.type="password";
+            }
+         } 
+          
+         function login() { 
+            var name=document.getElementById("name").value; 
+            var email=document.getElementById("email").value; 
+            var password = document.getElementById("password").value; 
+            var error = document.getElementById("error"); 
+             
+            // Email Pattern 
+             
+            var emailPattern =/^[^]+@[^]+\.[a-z]{2,3}$/; 
+             
+            if ( name==="" || email==="" || password==="") {
+                 error.innerHTML= "All fields are required";
+            } 
+            else if (!email.match(emailPattern)) { 
+                error.innerHTML ="Enter a valid email!"; 
+
+            } 
+            else if (password.length < 6 ) { 
+                error.innerHTML ="Password must be at least 6 characters!"; 
+
+            } 
+             
+            else { 
+                error.innerHTML =""; 
+                document.getElementById("popup").style.display ="block"; 
+                document.getElementById("popupMessage").innerHTML = "Wellcome" + name ;
+            }
+         } 
+          
+         function closePopup() { 
+            document.getElementById("popup").style.display ="none";
+         }
+          
+
+     </script>
+
+</body>
+</html>
